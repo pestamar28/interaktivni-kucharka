@@ -67,7 +67,6 @@ class Lednice:
         return True
 
 
-# --- RYCHLÁ ZKOUŠKA TOHOTO SOUBORU ---
 if __name__ == "__main__":
     from models.suroviny import Maso, Priloha, Koreni, Omacka
 
