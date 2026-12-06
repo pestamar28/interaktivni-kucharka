@@ -10,7 +10,7 @@ class Surovina:
     """Základní (rodičovská) třída pro každou surovinu v lednici."""
 
     def __init__(self, nazev):
-        # Název rovnou očistíme od mezer a převedeme na malá písmena,
+
         # aby při pozdějším hledání nevadil rozdíl mezi 'Kuřecí' a 'kuřecí'.
         self.nazev = nazev.strip().lower()
 

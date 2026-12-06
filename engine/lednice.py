@@ -66,7 +66,6 @@ class Lednice:
             print(f"  {i}. {recept}")
         return True
 
-
 if __name__ == "__main__":
     from models.suroviny import Maso, Priloha, Koreni, Omacka
 

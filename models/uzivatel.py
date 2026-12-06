@@ -55,8 +55,8 @@ class Uzivatel:
         print(f"Úroveň: {self.uroven} ({self.titul()})")
         print(f"Celkem XP: {self.xp} (do další úrovně zbývá {xp_do_dalsiho} XP)")
         print(f"Uvařených jídel: {len(self.historie)}")
-
-    def vypis_profil(self):
+        
+def vypis_profil(self):
         """Přehledně vypíše stav profilu, XP, úroveň a historii vaření."""
         xp_do_dalsiho = self.XP_NA_LEVEL - (self.xp % self.XP_NA_LEVEL)
         print(f"\n=== PROFIL KUCHAŘE: {self.jmeno} ===")
@@ -69,8 +69,8 @@ class Uzivatel:
             for poradi, nazev in enumerate(self.historie, start=1):
                 print(f"  {poradi}. {nazev}")
 
-    def __str__(self):
-        return f"{self.jmeno} – lvl {self.uroven} ({self.xp} XP)"
+def __str__(self):
+        return f"{self.jmeno} – lvl {self.uroven} ({self.xp} XP)"   
 
 
 # --- RYCHLÁ ZKOUŠKA TOHOTO SOUBORU ---

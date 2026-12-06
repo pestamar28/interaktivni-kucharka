@@ -1,0 +1,77 @@
+[
+  {
+    "nazev": "Kuřecí na kari s rýží",
+    "maso": {
+      "nazev": "kuřecí",
+      "doba_pripravy": 20
+    },
+    "priloha": {
+      "nazev": "rýže",
+      "parametr": true
+    },
+    "koreni": {
+      "nazev": "kari",
+      "parametr": 2
+    },
+    "omacka": {
+      "nazev": "smetanová",
+      "parametr": "smetanový"
+    },
+    "postup": [
+      "Nakrájej kuřecí maso na kostičky a osol.",
+      "Uvař rýži doměkka.",
+      "Orestuj maso, zasyp kari a zalij smetanovou omáčkou."
+    ],
+    "xp_odmena": 60
+  },
+  {
+    "nazev": "Hovězí guláš s knedlíkem",
+    "maso": {
+      "nazev": "hovězí",
+      "doba_pripravy": 45
+    },
+    "priloha": {
+      "nazev": "houskový knedlík",
+      "parametr": true
+    },
+    "koreni": {
+      "nazev": "sladká paprika",
+      "parametr": 3
+    },
+    "omacka": {
+      "nazev": "gulášová",
+      "parametr": "cibulový"
+    },
+    "postup": [
+      "Osmaž cibuli dozlatova a přidej hovězí maso.",
+      "Zasyp sladkou paprikou, podlij vývarem a dus doměkka.",
+      "Podávej s nakrájeným houskovým knedlíkem."
+    ],
+    "xp_odmena": 90
+  },
+  {
+    "nazev": "Vepřová panenka s pečenými bramborami",
+    "maso": {
+      "nazev": "vepřová panenka",
+      "doba_pripravy": 25
+    },
+    "priloha": {
+      "nazev": "pečené brambory",
+      "parametr": true
+    },
+    "koreni": {
+      "nazev": "rozmarýn",
+      "parametr": 1
+    },
+    "omacka": {
+      "nazev": "pepřová",
+      "parametr": "smetanový"
+    },
+    "postup": [
+      "Opeč panenku zprudka ze všech stran a nech dopéct.",
+      "Upeč brambory s rozmarýnem dozlatova.",
+      "Přelij pepřovou omáčkou a servíruj."
+    ],
+    "xp_odmena": 75
+  }
+]
