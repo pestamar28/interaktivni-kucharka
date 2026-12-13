@@ -2,7 +2,7 @@
 Modul uzivatel.py definuje třídu Uzivatel pro sledování postupu kuchaře:
 získaných XP, aktuální úrovně, titulu a historie uvařených receptů.
 """
-
+# : Herní profil kuchaře - zapouzdřuje výpočet XP, úrovní, titulů a historii vaření.
 
 from models import recept
 

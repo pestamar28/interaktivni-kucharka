@@ -3,7 +3,7 @@ Modul recept.py definuje třídu Recept, která propojuje jednotlivé suroviny
 a postup vaření do jednoho celku. Demonstruje princip kompozice – objekt Recept
 v sobě uchovává objekty tříd Maso, Priloha, Koreni a Omacka.
 """
-
+# Třída Recept využívá kompozici - sdružuje objekty surovin, postup a XP odměnu.
 from models.suroviny import Maso, Priloha, Koreni, Omacka
 
 

@@ -2,7 +2,7 @@
 Modul storage.py zajišťuje ukládání a načítání profilu uživatele
 a receptů do souborů JSON ve složce data/.
 """
-
+# Vrstva pro ukládání (serializaci) objektů do JSON a jejich zpětné načítání.
 import json
 from pathlib import Path
 
@@ -125,7 +125,7 @@ def nacti_recepty(cesta=RECEPTY_SOUBOR):
     return [_slovnik_na_recept(polozka) for polozka in data]
 
 
-# --- RYCHLÁ ZKOUŠKA TOHOTO SOUBORU ---
+
 if __name__ == "__main__":
     hrac = Uzivatel("Matěj", xp=120, historie=["Kuřecí na kari s rýží"])
     uloz_profil(hrac)

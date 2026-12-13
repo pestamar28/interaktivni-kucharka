@@ -3,7 +3,7 @@ Modul lednice.py obsahuje třídu Lednice, která spravuje kolekci receptů
 a umožňuje jejich filtrování podle dostupných surovin (maso, příloha,
 koření či omáčka) i vyhledávání podle názvu.
 """
-
+# Samostatný modul pro evidenci a kontrolu dostupných surovin v lednici.
 from models.recept import Recept
 
 

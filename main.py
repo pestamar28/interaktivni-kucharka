@@ -3,6 +3,7 @@ Hlavní spouštěcí soubor aplikace Interaktivní kuchařka.
 Propojuje profil uživatele, správu receptů a ukládání stavu do JSON.
 """
 
+# Importuji funkce pro ukládání z balíčku engine a datové třídy z balíčku models. Kód je tak přehledně oddělený.
 from engine.storage import (
     nacti_profil,
     nacti_recepty,
@@ -16,6 +17,8 @@ from models.uzivatel import Uzivatel
 
 def vytvor_vychozi_recepty():
     """Vrátí základní sadu receptů při prvním spuštění aplikace."""
+    # Každý objekt Recept se skládá z dalších objektů
+    # (Maso, Priloha, Koreni, Omacka) - nejedná se o obyčejný text.
     return [
         Recept(
             nazev="Kuřecí na kari s rýží",
@@ -66,6 +69,7 @@ def vypis_recepty(recepty):
         print("Kuchařka je zatím prázdná.")
         return
 
+    # Přistupujeme k atributům vnořených objektů (recept.maso.nazev)
     for idx, recept in enumerate(recepty, start=1):
         print(
             f"{idx}. {recept.nazev} "
@@ -80,6 +84,7 @@ def zobraz_detail_receptu(recepty):
     if not recepty:
         return
 
+    #  Kontrola, že uživatel zadal platné číslo
     volba = input("\nZadej číslo receptu pro detail: ").strip()
     if not volba.isdigit() or not (1 <= int(volba) <= len(recepty)):
         print("Neplatné číslo receptu.")
@@ -112,6 +117,8 @@ def uvar_vybrany_recept(uzivatel, recepty):
     for krok in recept.postup:
         print(f" -> {krok}")
 
+    # Výpočet XP, level-up i zápis do historie
+    # řeší samotná metoda objektu Uzivatel, main.py se o matematiku nestará.
     level_up = uzivatel.uvar_recept(recept)
     uloz_profil(uzivatel)
 
@@ -150,14 +157,17 @@ def pridej_novy_recept(recepty):
         xp_odmena=xp_odmena,
     )
     recepty.append(novy)
+    # Nový recept se ihned zapíše do data/recepty.json
     uloz_recepty(recepty)
     print(f"Recept '{novy.nazev}' byl uložen do kuchařky!")
 
 
 def main():
+    # Načtení uloženého stavu z JSON souborů
     uzivatel = nacti_profil()
     recepty = nacti_recepty()
 
+    # Pokud JSON s recepty ještě neexistuje, vytvoříme výchozí sadu
     if not recepty:
         recepty = vytvor_vychozi_recepty()
         uloz_recepty(recepty)
@@ -167,6 +177,7 @@ def main():
     print("==========================================")
     print(f"Přihlášený kuchař: {uzivatel.jmeno} | Úroveň {uzivatel.uroven} ({uzivatel.xp} XP)")
 
+    #  Program běží v nekonečném cyklu, dokud hráč nezvolí 0
     while True:
         print("\n--- HLAVNÍ MENU ---")
         print("1. Zobrazit seznam receptů")
@@ -208,5 +219,6 @@ def main():
             print("Neplatná volba, zkus to znovu.")
 
 
+# Spustí main() pouze tehdy, když je soubor spuštěn přímo (ne při importu)
 if __name__ == "__main__":
     main()

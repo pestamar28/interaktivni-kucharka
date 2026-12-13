@@ -4,7 +4,7 @@ Demonstruje princip dědičnosti: společnou logiku názvu řeší rodičovská 
 Surovina, jednotlivé podtřídy (Maso, Priloha, Koreni, Omacka) ji rozšiřují
 o své specifické atributy a vlastní textový výpis.
 """
-
+# Základní stavební kameny receptů (dědičnost ze společné třídy Surovina).
 
 class Surovina:
     """Základní (rodičovská) třída pro každou surovinu v lednici."""
