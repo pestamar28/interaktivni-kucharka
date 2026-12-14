@@ -1,14 +1,13 @@
-"""
-Modul recept.py definuje třídu Recept, která propojuje jednotlivé suroviny
-a postup vaření do jednoho celku. Demonstruje princip kompozice – objekt Recept
-v sobě uchovává objekty tříd Maso, Priloha, Koreni a Omacka.
-"""
+
+ #Modul recept.py definuje třídu Recept, která propojuje jednotlivé surovinya postup vaření do jednoho celku.
+ # Demonstruje princip kompozice – objekt Recept v sobě uchovává objekty tříd Maso, Priloha, Koreni a Omacka.
+
 # Třída Recept využívá kompozici - sdružuje objekty surovin, postup a XP odměnu.
 from models.suroviny import Maso, Priloha, Koreni, Omacka
 
 
 class Recept:
-    """Reprezentuje jeden kompletní recept včetně surovin, postupu a XP odměny."""
+     #Reprezentuje jeden kompletní recept včetně surovin, postupu a XP odměny
 
     def __init__(self, nazev, maso, priloha, koreni, omacka, postup, xp_odmena=50):
         self.nazev = nazev
@@ -21,25 +20,25 @@ class Recept:
 
 
     def ma_maso(self, hledane_maso):
-        """Vrátí True, pokud recept obsahuje zadané maso, jinak False."""
+       #Vrátí True, pokud recept obsahuje zadané maso, jinak False
 
         return self.maso.nazev == hledane_maso.strip().lower()
 
     def ma_prilohu(self, hledana_priloha):
-        """Vrátí True, pokud recept obsahuje zadanou přílohu, jinak False."""
+         #Vrátí True, pokud recept obsahuje zadanou přílohu, jinak False
         return self.priloha.nazev == hledana_priloha.strip().lower()
 
     def ma_dochuceni(self, hledane_dochuceni):
-        """Vrátí True, pokud se hledaný text shoduje s kořením NEBO omáčkou receptu."""
+         #Vrátí True, pokud se hledaný text shoduje s kořením NEBO omáčkou receptu
         hledane = hledane_dochuceni.strip().lower()
         return self.koreni.nazev == hledane or self.omacka.nazev == hledane
 
     def vypis_recept(self):
-        """Přehledně vypíše celý recept, jeho suroviny a očíslovaný postup."""
+         #Přehledně vypíše celý recept, jeho suroviny a očíslovaný postup
         print(f"\n=== {self.nazev.upper()} ===")
         print(f"Odměna za uvaření: {self.xp_odmena} XP")
         print("\nPotřebné suroviny:")
-        # Zde se automaticky zavolá metoda __str__ ze souboru suroviny.py
+        # automaticky se zavolá metoda __str__ ze souboru suroviny.py
         print(f"  - Maso: {self.maso}")
         print(f"  - Příloha: {self.priloha}")
         print(f"  - Koření: {self.koreni}")
@@ -50,7 +49,7 @@ class Recept:
             print(f" {cislo}. {krok}")
       
     def __str__(self):
-        """Krátký jednořádkový popis receptu (hodí se pro seznamy v menu)."""
+         #Krátký jednořádkový popis receptu (hodí se pro seznamy v menu)
         return f"{self.nazev} ({self.maso.nazev}, {self.priloha.nazev}) - {self.xp_odmena} XP"
 
 

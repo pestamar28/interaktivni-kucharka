@@ -31,7 +31,7 @@ class Maso(Surovina):
 
 
 class Priloha(Surovina):
-    """Dědí ze třídy Surovina a přidává informaci, zda je bezlepková."""
+     #Dědí ze třídy Surovina a přidává informaci, zda je bezlepková
 
     def __init__(self, nazev, bezlepkova=True):
         super().__init__(nazev)
@@ -46,19 +46,17 @@ class Priloha(Surovina):
 
 
 class Koreni(Surovina):
-    """Dědí ze třídy Surovina a přidává míru pálivosti na škále 1 až 5."""
-
-    def __init__(self, nazev, palivost=0):
-       """Dědí ze třídy Surovina a přidává míru pálivosti na škále 1 až 5."""
+     #Dědí ze třídy Surovina a přidává míru pálivosti na škále 1 až 5.
 
     def __init__(self, nazev, palivost=0):
         super().__init__(nazev)
         self.palivost = palivost
+
     def __str__(self):
         return f"{self.nazev} (pálivost {self.palivost}/5)"
 
 class Omacka(Surovina):
-    """Dědí ze třídy Surovina a přidává základ omáčky."""
+    #Dědí ze třídy Surovina a přidává základ omáčky
 
     def __init__(self, nazev, zaklad):
         super().__init__(nazev)

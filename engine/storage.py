@@ -1,7 +1,6 @@
-"""
-Modul storage.py zajišťuje ukládání a načítání profilu uživatele
-a receptů do souborů JSON ve složce data/.
-"""
+
+ #Modul storage.py zajišťuje ukládání a načítání profilu uživatelea receptů do souborů JSON ve složce data/.
+
 # Vrstva pro ukládání (serializaci) objektů do JSON a jejich zpětné načítání.
 import json
 from pathlib import Path
@@ -16,12 +15,12 @@ RECEPTY_SOUBOR = DATA_DIR / "recepty.json"
 
 
 def _zajisti_slozku_data():
-    """Zajistí, aby existovala složka data/."""
+     #Zajistí, aby existovala složka data/.
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def _druhy_atribut(surovina, vychozi):
-    """Bezpečně přečte druhý atribut suroviny (např. doba_pripravy, je_varena, mnozstvi, druh)."""
+     #Bezpečně přečte druhý atribut suroviny (např. doba_pripravy, je_varena, mnozstvi, druh)
     for klic, hodnota in vars(surovina).items():
         if klic != "nazev":
             return hodnota
@@ -29,7 +28,7 @@ def _druhy_atribut(surovina, vychozi):
 
 
 def uloz_profil(uzivatel, cesta=PROFIL_SOUBOR):
-    """Uloží profil uživatele do JSON souboru."""
+     #Uloží profil uživatele do JSON souboru
     _zajisti_slozku_data()
     data = {
         "jmeno": uzivatel.jmeno,
@@ -41,7 +40,7 @@ def uloz_profil(uzivatel, cesta=PROFIL_SOUBOR):
 
 
 def nacti_profil(cesta=PROFIL_SOUBOR):
-    """Načte profil uživatele z JSON souboru, nebo vrátí nový výchozí profil."""
+     #Načte profil uživatele z JSON souboru, nebo vrátí nový výchozí profil
     soubor = Path(cesta)
     if not soubor.exists():
         return Uzivatel()
@@ -60,7 +59,7 @@ def nacti_profil(cesta=PROFIL_SOUBOR):
 
 
 def _recept_na_slovnik(recept):
-    """Převede objekt Recept na slovník vhodný pro JSON."""
+     #Převede objekt Recept na slovník vhodný pro JSON
     return {
         "nazev": recept.nazev,
         "maso": {
@@ -85,7 +84,7 @@ def _recept_na_slovnik(recept):
 
 
 def _slovnik_na_recept(polozka):
-    """Složí objekt Recept ze slovníku načteného z JSON."""
+     #Složí objekt Recept ze slovníku načteného z JSON
     maso_data = polozka["maso"]
     priloha_data = polozka["priloha"]
     koreni_data = polozka["koreni"]
@@ -103,7 +102,7 @@ def _slovnik_na_recept(polozka):
 
 
 def uloz_recepty(recepty, cesta=RECEPTY_SOUBOR):
-    """Uloží seznam objektů Recept do JSON souboru."""
+     #Uloží seznam objektů Recept do JSON souboru
     _zajisti_slozku_data()
     data = [_recept_na_slovnik(r) for r in recepty]
     with open(cesta, "w", encoding="utf-8") as f:
@@ -111,7 +110,7 @@ def uloz_recepty(recepty, cesta=RECEPTY_SOUBOR):
 
 
 def nacti_recepty(cesta=RECEPTY_SOUBOR):
-    """Načte seznam objektů Recept z JSON souboru."""
+     #Načte seznam objektů Recept z JSON souboru
     soubor = Path(cesta)
     if not soubor.exists():
         return []

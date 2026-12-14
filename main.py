@@ -1,7 +1,7 @@
-"""
-Hlavní spouštěcí soubor aplikace Interaktivní kuchařka.
-Propojuje profil uživatele, správu receptů a ukládání stavu do JSON.
-"""
+
+ #Hlavní spouštěcí soubor aplikace Interaktivní kuchařka.
+ #Propojuje profil uživatele, správu receptů a ukládání stavu do JSON.
+
 
 # Importuji funkce pro ukládání z balíčku engine a datové třídy z balíčku models. Kód je tak přehledně oddělený.
 from engine.storage import (
@@ -16,7 +16,7 @@ from models.uzivatel import Uzivatel
 
 
 def vytvor_vychozi_recepty():
-    """Vrátí základní sadu receptů při prvním spuštění aplikace."""
+     #Vrátí základní sadu receptů při prvním spuštění aplikace
     # Každý objekt Recept se skládá z dalších objektů
     # (Maso, Priloha, Koreni, Omacka) - nejedná se o obyčejný text.
     return [
@@ -63,13 +63,13 @@ def vytvor_vychozi_recepty():
 
 
 def vypis_recepty(recepty):
-    """Vypíše očíslovaný seznam dostupných receptů."""
+     #Vypíše očíslovaný seznam dostupných receptů
     print("\n=== DOSTUPNÉ RECEPTY ===")
     if not recepty:
         print("Kuchařka je zatím prázdná.")
         return
 
-    # Přistupujeme k atributům vnořených objektů (recept.maso.nazev)
+    # Přistupuje k atributům vnořených objektů (recept.maso.nazev)
     for idx, recept in enumerate(recepty, start=1):
         print(
             f"{idx}. {recept.nazev} "
@@ -79,7 +79,7 @@ def vypis_recepty(recepty):
 
 
 def zobraz_detail_receptu(recepty):
-    """Zobrazí suroviny a postup vybraného receptu."""
+     #Zobrazí suroviny a postup vybraného receptu
     vypis_recepty(recepty)
     if not recepty:
         return
@@ -118,7 +118,7 @@ def uvar_vybrany_recept(uzivatel, recepty):
         print(f" -> {krok}")
 
     # Výpočet XP, level-up i zápis do historie
-    # řeší samotná metoda objektu Uzivatel, main.py se o matematiku nestará.
+    # řeší samotná metoda objektu Uzivatel, main.py jen volá a ukládá stav
     level_up = uzivatel.uvar_recept(recept)
     uloz_profil(uzivatel)
 
@@ -128,7 +128,7 @@ def uvar_vybrany_recept(uzivatel, recepty):
 
 
 def pridej_novy_recept(recepty):
-    """Vytvoří nový vlastní recept podle vstupu uživatele a uloží ho do JSON."""
+     #Vytvoří nový vlastní recept podle vstupu uživatele a uloží ho do JSON
     print("\n=== NOVÝ RECEPT ===")
     nazev = input("Název receptu: ").strip()
     if not nazev:

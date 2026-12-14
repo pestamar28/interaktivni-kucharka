@@ -1,14 +1,13 @@
-"""
-Modul uzivatel.py definuje třídu Uzivatel pro sledování postupu kuchaře:
-získaných XP, aktuální úrovně, titulu a historie uvařených receptů.
-"""
+
+ #Modul uzivatel.py definuje třídu Uzivatel pro sledování postupu kuchaře: získaných XP, aktuální úrovně, titulu a historie uvařených receptů.
+
 # : Herní profil kuchaře - zapouzdřuje výpočet XP, úrovní, titulů a historii vaření.
 
 from models import recept
 
 
 class Uzivatel:
-    """Reprezentuje profil uživatele / kuchaře v aplikaci."""
+     #Reprezentuje profil uživatele / kuchaře v aplikaci
 
     XP_NA_LEVEL = 100
 
@@ -20,11 +19,11 @@ class Uzivatel:
 
     @property
     def uroven(self):
-        """Vypočítá aktuální úroveň (level) na základě nasbíraných XP."""
+         #Vypočítá aktuální úroveň (level) na základě nasbíraných XP. Každých 100 XP = 1 level.
         return (self.xp // self.XP_NA_LEVEL) + 1
 
     def titul(self):
-        """Vrátí kuchařský titul podle aktuální úrovně."""
+         #Vrátí kuchařský titul podle aktuální úrovně.
         lvl = self.uroven
         if lvl == 1:
             return "Začátečník u plotny"
@@ -35,7 +34,7 @@ class Uzivatel:
         return "Mistr lednice"
 
     def pridej_xp(self, body):
-        """Přičte XP (pokud jsou kladné) a vrátí True, pokud došlo k postupu na vyšší level."""
+         #Přičte XP (pokud jsou kladné) a vrátí True, pokud došlo k postupu na vyšší level.
         if body <= 0:
             return False
 
@@ -44,12 +43,12 @@ class Uzivatel:
         return self.uroven > stary_level
 
     def uvar_recept(self, recept):
-        """Zaznamená uvaření receptu, přičte jeho XP odměnu a vrátí True při level-upu."""
+         #Zaznamená uvaření receptu, přičte jeho XP odměnu a vrátí True při level-upu
         self.historie.append(recept.nazev)
         return self.pridej_xp(recept.xp_odmena)
 
     def vypis_profil(self):
-        """Přehledně vypíše stav profilu, XP, úroveň a historii vaření."""
+         #Přehledně vypíše stav profilu, XP, úroveň a historii vaření.
         xp_do_dalsiho = self.XP_NA_LEVEL - (self.xp % self.XP_NA_LEVEL)
         print(f"\n=== PROFIL KUCHAŘE: {self.jmeno} ===")
         print(f"Úroveň: {self.uroven} ({self.titul()})")
@@ -57,7 +56,6 @@ class Uzivatel:
         print(f"Uvařených jídel: {len(self.historie)}")
         
 def vypis_profil(self):
-        """Přehledně vypíše stav profilu, XP, úroveň a historii vaření."""
         xp_do_dalsiho = self.XP_NA_LEVEL - (self.xp % self.XP_NA_LEVEL)
         print(f"\n=== PROFIL KUCHAŘE: {self.jmeno} ===")
         print(f"Úroveň: {self.uroven} ({self.titul()})")
@@ -72,8 +70,7 @@ def vypis_profil(self):
 def __str__(self):
         return f"{self.jmeno} – lvl {self.uroven} ({self.xp} XP)"   
 
-
-# --- RYCHLÁ ZKOUŠKA TOHOTO SOUBORU ---
+ #test 
 if __name__ == "__main__":
     from models.recept import Recept
     from models.suroviny import Maso, Priloha, Koreni, Omacka
